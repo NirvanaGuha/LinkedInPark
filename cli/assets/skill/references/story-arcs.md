@@ -1,6 +1,6 @@
 # Story Arcs — Post-Level Structure
 
-Every Thoth-generated post follows one of three arcs. The reader shouldn't notice the structure — it should just feel like good writing. But the structure is what makes a post land rather than drift.
+Every LinkedInPark-generated post follows one of three arcs. The reader shouldn't notice the structure — it should just feel like good writing. But the structure is what makes a post land rather than drift.
 
 ## Arc 1 — The Classic Five-Beat (default)
 
@@ -88,7 +88,7 @@ Rotate the arcs within a type over 10 posts so the voice doesn't become formulai
 
 ## Additional framework layers (optional)
 
-From the PushEngage-team LinkedIn-posts workflow, Thoth also tracks these deeper copywriting frameworks when useful:
+From the PushEngage-team LinkedIn-posts workflow, LinkedInPark also tracks these deeper copywriting frameworks when useful:
 
 ### The Ghost / Truth / Lie / Happy Ending
 

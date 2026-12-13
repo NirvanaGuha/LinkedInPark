@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Thoth single-image template: funnel-card
+  LinkedInPark single-image template: funnel-card
   Best for: a funnel / pyramid post — a sequence of named tiers whose WIDTH steps
             down (or up) so the stack reads as a funnel or a pyramid silhouette.
             (cf. catalog "Funnel/Pyramid", "Craft Your POV" funnel,
@@ -210,7 +210,7 @@
   </div>
 
   <script>
-    /* Animation spec — composes shared primitives from window.__thothMotion,
+    /* Animation spec — composes shared primitives from window.__linkedinparkMotion,
        which render.js injects in GIF mode. Static PNG mode never calls build(),
        so the card renders in its final resting state from CSS.
 
@@ -221,10 +221,10 @@
        is correct. For a pyramid the build should pop bottom -> up; render.js
        can't read the template's orientation, so the template reverses the
        element list itself when the .pyramid modifier is present (see below). */
-    window.__thothAnim = {
+    window.__linkedinparkAnim = {
       duration: 5.2,
       build: function (gsap) {
-        var M = window.__thothMotion, tl = gsap.timeline({ paused: true });
+        var M = window.__linkedinparkMotion, tl = gsap.timeline({ paused: true });
         M.fadeUp(gsap, tl, '.canvas-header', 0.15, { y: -24, duration: 0.5 });
         M.fadeUp(gsap, tl, '.funnel-headline', 0.45, { y: 28, duration: 0.55 });
         M.layerReveal(gsap, tl, '.pill', 0.95, { scaleFrom: 0.5, duration: 0.4 });

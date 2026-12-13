@@ -1,30 +1,31 @@
 #!/usr/bin/env bash
-# Thoth one-line installer.
+# LinkedInPark one-line installer.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/NirvanaGuha/thoth/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/NirvanaGuha/LinkedInPark/main/install.sh | bash
 #
 # Env vars:
-#   THOTH_REPO   override the GitHub repo (default: NirvanaGuha/thoth)
-#   THOTH_AI     claude | cursor | windsurf | codex (default: claude)
-#   THOTH_SCOPE  home | local (default: home; local installs to ./<ai>/skills/thoth)
-#   THOTH_REF    git ref to install (default: latest release, falls back to main)
+#   LINKEDINPARK_REPO   override the GitHub repo (default: NirvanaGuha/LinkedInPark)
+#   LINKEDINPARK_AI     claude | cursor | windsurf | codex (default: claude)
+#   LINKEDINPARK_SCOPE  home | local (default: home; local installs to ./<ai>/skills/linkedinpark)
+#   LINKEDINPARK_REF    git ref to install (default: latest release, falls back to main)
+#   (The pre-v2.0 THOTH_* names still work as fallbacks.)
 #
 # No Node required. Uses curl + tar only.
 
 set -euo pipefail
 
-REPO="${THOTH_REPO:-NirvanaGuha/thoth}"
-AI="${THOTH_AI:-claude}"
-SCOPE="${THOTH_SCOPE:-home}"
-REF="${THOTH_REF:-}"
+REPO="${LINKEDINPARK_REPO:-${THOTH_REPO:-NirvanaGuha/LinkedInPark}}"
+AI="${LINKEDINPARK_AI:-${THOTH_AI:-claude}}"
+SCOPE="${LINKEDINPARK_SCOPE:-${THOTH_SCOPE:-home}}"
+REF="${LINKEDINPARK_REF:-${THOTH_REF:-}}"
 
 case "$AI" in
   claude)   AI_DIR=".claude/skills" ;;
   cursor)   AI_DIR=".cursor/skills" ;;
   windsurf) AI_DIR=".windsurf/skills" ;;
   codex)    AI_DIR=".codex/skills" ;;
-  *) echo "Unknown THOTH_AI=$AI — supported: claude, cursor, windsurf, codex" >&2; exit 1 ;;
+  *) echo "Unknown LINKEDINPARK_AI=$AI — supported: claude, cursor, windsurf, codex" >&2; exit 1 ;;
 esac
 
 if [ "$SCOPE" = "local" ]; then
@@ -33,7 +34,9 @@ else
   ROOT="$HOME"
 fi
 
-TARGET="$ROOT/$AI_DIR/thoth"
+TARGET="$ROOT/$AI_DIR/linkedinpark"
+# Before v2.0 the skill was called Thoth and installed to <ai>/skills/thoth.
+OLD_TARGET="$ROOT/$AI_DIR/thoth"
 
 # Pick the ref.
 if [ -z "$REF" ]; then
@@ -42,21 +45,32 @@ if [ -z "$REF" ]; then
   REF="${LATEST:-main}"
 fi
 
-echo "Thoth installer"
+echo "LinkedInPark installer"
 echo "  repo:   $REPO"
 echo "  ref:    $REF"
 echo "  target: $TARGET"
 echo
 
-# Pre-install: rescue legacy persona data if the user had v1.0.x installed.
-# v1.1+ stores persona data at ~/.thoth/ (outside the skill folder), but earlier
-# versions kept it inside the skill at $TARGET/personas/. A reinstall would
-# destroy it — so move it out of harm's way before we touch $TARGET.
-LEGACY_PERSONAS="$TARGET/personas"
-NEW_DATA_ROOT="$HOME/.thoth"
-if [ -d "$LEGACY_PERSONAS" ]; then
-  # Heuristic: legacy data is present if there's a persona subfolder beyond just
-  # README.md / .active / the v1.1 placeholder structure.
+NEW_DATA_ROOT="$HOME/.linkedinpark"
+OLD_DATA_ROOT="$HOME/.thoth"
+
+# Pre-install 1: the Thoth → LinkedInPark rename (v2.0). Persona data used to
+# live at ~/.thoth/. Move it to ~/.linkedinpark/ and leave a symlink behind so
+# scripts or cron jobs that still read ~/.thoth keep working.
+if [ -d "$OLD_DATA_ROOT" ] && [ ! -L "$OLD_DATA_ROOT" ] && [ ! -e "$NEW_DATA_ROOT" ]; then
+  echo "  found Thoth persona data at $OLD_DATA_ROOT"
+  mv "$OLD_DATA_ROOT" "$NEW_DATA_ROOT"
+  ln -s "$NEW_DATA_ROOT" "$OLD_DATA_ROOT"
+  echo "  ✓ moved to $NEW_DATA_ROOT (left a symlink at $OLD_DATA_ROOT)."
+  echo
+fi
+
+# Pre-install 2: rescue v1.0.x persona data kept inside the skill folder.
+# v1.1+ stores persona data outside the skill folder, but v1.0 kept it at
+# <skill>/personas/. A reinstall would destroy it — so move it out first.
+for SKILL_DIR in "$OLD_TARGET" "$TARGET"; do
+  LEGACY_PERSONAS="$SKILL_DIR/personas"
+  [ -d "$LEGACY_PERSONAS" ] || continue
   HAS_USER_DATA=0
   for entry in "$LEGACY_PERSONAS"/*/; do
     [ -d "$entry" ] && HAS_USER_DATA=1 && break
@@ -69,11 +83,11 @@ if [ -d "$LEGACY_PERSONAS" ]; then
     echo "  ✓ migrated."
     echo
   fi
-fi
+done
 
 if [ -d "$TARGET" ]; then
   echo "  $TARGET already exists."
-  echo "  Remove it first, or set THOTH_SCOPE=local for a project-local install."
+  echo "  Remove it first, or set LINKEDINPARK_SCOPE=local for a project-local install."
   exit 1
 fi
 
@@ -100,15 +114,24 @@ fi
 mkdir -p "$(dirname "$TARGET")"
 cp -R "$TMP/$TOP/skill" "$TARGET"
 
+# Remove the old Thoth skill folder (code only — persona data was moved out
+# above), so two copies of the skill don't both answer LinkedIn requests.
+if [ -d "$OLD_TARGET" ] && [ ! -d "$OLD_TARGET/personas" -o -z "$(find "$OLD_TARGET/personas" -mindepth 1 -type d -print -quit 2>/dev/null)" ]; then
+  rm -rf "$OLD_TARGET"
+  echo "  ✓ removed the old Thoth install at $OLD_TARGET"
+fi
+
 cat <<EOF
 
-  ✓ Installed Thoth to $TARGET
+  ✓ Installed LinkedInPark to $TARGET
+
+Formerly Thoth — /thoth still works as an alias.
 
 Quick start — in Claude, type:
-  /thoth <your-name>      activate / create your persona
-  /thoth onboard          run the 20-min interview
-  /thoth                  generate your first post
-  /thoth help             full command list
+  /linkedinpark <your-name>      activate / create your persona
+  /linkedinpark onboard          run the 20-min interview
+  /linkedinpark                  generate your first post
+  /linkedinpark help             full command list
 
 Docs: https://github.com/$REPO
 EOF

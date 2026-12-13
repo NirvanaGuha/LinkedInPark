@@ -1,15 +1,15 @@
 # Brand Template
 
-Each persona has a `brand.yaml` file at `<data-root>/personas/<name>/brand.yaml`. This defines the persona's visual identity — colors, palette, typography, card style, handle — for any image/GIF/PDF/carousel Thoth renders for that persona.
+Each persona has a `brand.yaml` file at `<data-root>/personas/<name>/brand.yaml`. This defines the persona's visual identity — colors, palette, typography, card style, handle — for any image/GIF/PDF/carousel LinkedInPark renders for that persona.
 
-**`brand.yaml` is auto-derived from the persona's personality.** When a persona has no `brand.yaml`, the default is to derive one automatically — no interview — by running `scripts/derive-brand.js` against the persona's `persona.md`. It reads the dominant/secondary archetype + tone sliders and computes accent/ink/background + 5 palette swatches + card style + gradient. **Explicit branding always wins:** if the user supplies colours (or branding instructions), pass them as `--accent` / `--bg` / `--ink` / `--primary` flags and those override the derived values; with none, the palette is pure-derived. The 5-question interview (below) is the explicit-override path, not the default — run it via `/thoth brand setup` when a user wants to set colours by hand.
+**`brand.yaml` is auto-derived from the persona's personality.** When a persona has no `brand.yaml`, the default is to derive one automatically — no interview — by running `scripts/derive-brand.js` against the persona's `persona.md`. It reads the dominant/secondary archetype + tone sliders and computes accent/ink/background + 5 palette swatches + card style + gradient. **Explicit branding always wins:** if the user supplies colours (or branding instructions), pass them as `--accent` / `--bg` / `--ink` / `--primary` flags and those override the derived values; with none, the palette is pure-derived. The 5-question interview (below) is the explicit-override path, not the default — run it via `/linkedinpark brand setup` when a user wants to set colours by hand.
 
 If `brand.yaml` is still missing at render time, the renderer falls back to defaults from `skill/templates/single-image/_shared/tokens.css`.
 
 ## Schema
 
 ```yaml
-# ~/.thoth/personas/<name>/brand.yaml
+# ~/.linkedinpark/personas/<name>/brand.yaml
 
 # 1. Colors — used as CSS variable overrides for the templates.
 #    Hex values only. Templates use these names:
@@ -69,9 +69,9 @@ style:
   background_gradient: "linear-gradient(150deg, #FBFBFF 0%, #EEF0FF 52%, #F4ECFF 100%)"
 ```
 
-## Interview defaults (`/thoth brand setup` — explicit override)
+## Interview defaults (`/linkedinpark brand setup` — explicit override)
 
-The 5-question interview is the **explicit-override path**, not the no-brand default — by default a missing `brand.yaml` is auto-derived (see the top of this file). Run the interview via `/thoth brand setup` when a user wants to set colours by hand. Each question has a sensible default the user can skip with empty input.
+The 5-question interview is the **explicit-override path**, not the no-brand default — by default a missing `brand.yaml` is auto-derived (see the top of this file). Run the interview via `/linkedinpark brand setup` when a user wants to set colours by hand. Each question has a sensible default the user can skip with empty input.
 
 | Q | Prompt | Default |
 |---|---|---|

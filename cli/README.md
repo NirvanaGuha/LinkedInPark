@@ -1,26 +1,26 @@
-# thoth-skill (CLI)
+# linkedinpark (CLI)
 
-The npx-installable CLI for the [Thoth](https://github.com/NirvanaGuha/thoth) Claude skill.
+The npx-installable CLI for the [LinkedInPark](https://github.com/NirvanaGuha/LinkedInPark) Claude skill.
 
 ## Install
 
 ```sh
-npx thoth-skill init          # simplest — installs to ~/.claude/skills/thoth
-npm install -g thoth-skill    # or install the CLI globally, then run `thoth init`
+npx linkedinpark init          # simplest — installs to ~/.claude/skills/linkedinpark
+npm install -g linkedinpark    # or install the CLI globally, then run `linkedinpark init`
 ```
 
 ## Commands
 
 ```
-thoth init [--ai claude|cursor|windsurf] [--local] [--offline] [--force]
-thoth update                    # pull latest, preserving personas/
-thoth uninstall [--force]       # remove the skill
-thoth list                      # show installs + personas
-thoth versions                  # list released versions
-thoth help
+linkedinpark init [--ai claude|cursor|windsurf] [--local] [--offline] [--force]
+linkedinpark update                    # pull latest, preserving personas/
+linkedinpark uninstall [--force]       # remove the skill
+linkedinpark list                      # show installs + personas
+linkedinpark versions                  # list released versions
+linkedinpark help
 ```
 
-See [the main repo README](https://github.com/NirvanaGuha/thoth) for full documentation.
+See [the main repo README](https://github.com/NirvanaGuha/LinkedInPark) for full documentation.
 
 ## Publishing
 

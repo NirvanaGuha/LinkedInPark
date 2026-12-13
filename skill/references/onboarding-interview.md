@@ -1,12 +1,12 @@
 # Onboarding Interview — Protocol
 
-This is the full interview script Thoth runs on `/thoth onboard`. Total time: 20–30 minutes for a thoughtful user. Do **not** skip sections or speed-run. The quality of every future post depends on the quality of this interview.
+This is the full interview script LinkedInPark runs on `/linkedinpark onboard`. Total time: 20–30 minutes for a thoughtful user. Do **not** skip sections or speed-run. The quality of every future post depends on the quality of this interview.
 
 ## Before starting
 
 Confirm to the user:
 
-> *"This will take about 20–30 minutes. We'll cover seven short sections — your role and audience, your archetype, your Enneagram (optional — bring your test results if you have them), your tone, your hot takes, your pillar topics, and your anti-voice. At the end I'll write a persona document you can edit any time with `/thoth edit`. Ready?"*
+> *"This will take about 20–30 minutes. We'll cover seven short sections — your role and audience, your archetype, your Enneagram (optional — bring your test results if you have them), your tone, your hot takes, your pillar topics, and your anti-voice. At the end I'll write a persona document you can edit any time with `/linkedinpark edit`. Ready?"*
 
 Wait for explicit yes. If the user says they're busy, offer: *"We can do the essential 10-minute version — skip the optional follow-ups — and deepen it later. Full or express?"*
 
@@ -289,7 +289,7 @@ If the user has already posted on LinkedIn or written elsewhere:
 
 Store under `personas/<name>/voice-samples.md`. These are consulted during every post generation as ground-truth voice references.
 
-If the user has nothing yet, skip this — they'll fill it in over time as Thoth-generated posts become their own voice samples.
+If the user has nothing yet, skip this — they'll fill it in over time as LinkedInPark-generated posts become their own voice samples.
 
 ---
 
@@ -302,7 +302,7 @@ After all sections:
 2. Accept edits inline. Update the file.
 3. Set `STATUS: ACTIVE` at the top of `persona.md`.
 4. Confirm:
-   > *"Onboarding complete. You can run `/thoth` any time to draft a post, `/thoth daily` to start a daily-prompt flow, or `/thoth schedule` to automate it. Type `/thoth help` for all commands."*
+   > *"Onboarding complete. You can run `/linkedinpark` any time to draft a post, `/linkedinpark daily` to start a daily-prompt flow, or `/linkedinpark schedule` to automate it. Type `/linkedinpark help` for all commands."*
 
 ---
 
@@ -312,4 +312,4 @@ Politely push back **once**:
 
 > *"That section [archetype / tone / anti-voice] is load-bearing — skipping it tends to produce posts that sound generic. Even a 90-second version gives the skill enough to go on. Still skip?"*
 
-If they insist, mark the section as `SKIPPED` in `persona.md` and note what's missing. Thoth will still function but voice-checks will be weaker. `/thoth edit` can fill them in later.
+If they insist, mark the section as `SKIPPED` in `persona.md` and note what's missing. LinkedInPark will still function but voice-checks will be weaker. `/linkedinpark edit` can fill them in later.

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Thoth single-image template: spectrum-card  (sticker re-skin)
+  LinkedInPark single-image template: spectrum-card  (sticker re-skin)
   Best for: a "positional spectrum / range" post — place 2-4 items along ONE
   axis running between two opposing poles (this <-> that, or low -> high) so the
   reader sees WHERE each thing falls relative to the others at a glance.
@@ -271,7 +271,7 @@
   </div>
 
   <script>
-    /* Animation spec — composes shared primitives from window.__thothMotion,
+    /* Animation spec — composes shared primitives from window.__linkedinparkMotion,
        which render.js injects in GIF mode. Static PNG mode never calls build(),
        so the card renders in its final resting state from CSS (full axis line,
        markers placed at their pos%, accent item already accent-tinted).
@@ -283,10 +283,10 @@
        autoAlpha (opacity only, never a transform tween) so that centering stays
        intact — same reason matrix-card targets its axis labels, not the rotated
        box. */
-    window.__thothAnim = {
+    window.__linkedinparkAnim = {
       duration: 5.2,
       build: function (gsap) {
-        var M = window.__thothMotion, tl = gsap.timeline({ paused: true });
+        var M = window.__linkedinparkMotion, tl = gsap.timeline({ paused: true });
         // Title block rises in, then the pill pops, then the subhead.
         M.fadeUp(gsap, tl, '.canvas-header', 0.15, { y: -24, duration: 0.5 });
         M.fadeUp(gsap, tl, '.spec-headline', 0.45, { y: 28, duration: 0.55 });

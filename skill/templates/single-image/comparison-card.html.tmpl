@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Thoth single-image template: comparison-card  (sticker re-skin)
+  LinkedInPark single-image template: comparison-card  (sticker re-skin)
   Best for: a comparison / decision-table post — pit 2–3 OPTIONS against each
   other across a handful of ATTRIBUTES so one column reads as the clear winner.
   (cf. catalog "Comparison Chart" / "Process Chart"; "Make a Post Go Viral"
@@ -274,14 +274,14 @@
   </div>
 
   <script>
-    /* Animation spec — composes shared primitives from window.__thothMotion,
+    /* Animation spec — composes shared primitives from window.__linkedinparkMotion,
        which render.js injects in GIF mode. Static PNG mode never calls build(),
        so the card renders in its final resting state from CSS (winner column
        already accent-tinted, zebra rows already coloured). */
-    window.__thothAnim = {
+    window.__linkedinparkAnim = {
       duration: 5.4,
       build: function (gsap) {
-        var M = window.__thothMotion, tl = gsap.timeline({ paused: true });
+        var M = window.__linkedinparkMotion, tl = gsap.timeline({ paused: true });
         // Title block rises in, then the pill pops, then the subhead.
         M.fadeUp(gsap, tl, '.canvas-header', 0.15, { y: -24, duration: 0.5 });
         M.fadeUp(gsap, tl, '.cmp-headline', 0.45, { y: 28, duration: 0.55 });

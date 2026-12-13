@@ -90,7 +90,7 @@ Record in `persona.md` under the `signature_grievances:` YAML block (per `refere
 - *Grievance:* "The annual 'AI will replace X' posts that are really just LinkedIn engagement farming."
   *Replacement:* "Fewer predictions, more specifics about what you're actually building with AI."
 
-Grievances are *optional content fuel* — Thoth can use them as seeds for Thought-leadership posts when the user runs out of other topics.
+Grievances are *optional content fuel* — LinkedInPark can use them as seeds for Thought-leadership posts when the user runs out of other topics.
 
 ---
 

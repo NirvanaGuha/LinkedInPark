@@ -1,7 +1,7 @@
 {
-  "name": "thoth-skill",
-  "version": "1.5.0",
-  "description": "Install Thoth — the open-source LinkedIn voice skill for Claude. One command to set up framework-driven persona interviews and daily post generation.",
+  "name": "linkedinpark",
+  "version": "2.0.0",
+  "description": "Install LinkedInPark (formerly Thoth) — the open-source LinkedIn voice skill for Claude. One command to set up framework-driven persona interviews and daily post generation.",
   "keywords": [
     "claude",
     "claude-skill",
@@ -11,15 +11,15 @@
     "personal-brand",
     "content-calendar",
     "ai-skills",
-    "thoth"
+    "linkedinpark"
   ],
-  "homepage": "https://github.com/NirvanaGuha/thoth#readme",
+  "homepage": "https://github.com/NirvanaGuha/LinkedInPark#readme",
   "bugs": {
-    "url": "https://github.com/NirvanaGuha/thoth/issues"
+    "url": "https://github.com/NirvanaGuha/LinkedInPark/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NirvanaGuha/thoth.git"
+    "url": "git+https://github.com/NirvanaGuha/LinkedInPark.git"
   },
   "license": "MIT",
   "author": {
@@ -28,8 +28,8 @@
   },
   "type": "commonjs",
   "bin": {
-    "thoth-skill": "bin/thoth.js",
-    "thoth": "bin/thoth.js"
+    "linkedinpark": "bin/linkedinpark.js",
+    "linkedinpark": "bin/linkedinpark.js"
   },
   "files": [
     "bin/",
@@ -41,7 +41,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node bin/thoth.js --help"
+    "test": "node bin/linkedinpark.js --help"
   },
   "dependencies": {}
 }

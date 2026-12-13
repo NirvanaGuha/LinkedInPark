@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Thoth CLI — zero-dependency installer for the Thoth Claude skill.
+// LinkedInPark CLI — zero-dependency installer for the LinkedInPark Claude skill.
 // Usage:
-//   npx thoth-skill init                 # install to ~/.claude/skills/thoth
-//   npx thoth-skill init --ai cursor     # install to ~/.cursor/skills/thoth
-//   npx thoth-skill init --ai codex      # install to ~/.codex/skills/thoth
-//   npx thoth-skill init --local         # install to ./.claude/skills/thoth
-//   npx thoth-skill init --offline       # use bundled assets only (skip GitHub fetch)
-//   npx thoth-skill uninstall            # remove the skill
-//   npx thoth-skill versions             # list released versions
-//   npx thoth-skill update               # pull the latest release
+//   npx linkedinpark init                 # install to ~/.claude/skills/linkedinpark
+//   npx linkedinpark init --ai cursor     # install to ~/.cursor/skills/linkedinpark
+//   npx linkedinpark init --ai codex      # install to ~/.codex/skills/linkedinpark
+//   npx linkedinpark init --local         # install to ./.claude/skills/linkedinpark
+//   npx linkedinpark init --offline       # use bundled assets only (skip GitHub fetch)
+//   npx linkedinpark uninstall            # remove the skill
+//   npx linkedinpark versions             # list released versions
+//   npx linkedinpark update               # pull the latest release
 
 'use strict';
 
@@ -19,8 +19,11 @@ const https = require('https');
 const { execFileSync } = require('child_process');
 const zlib = require('zlib');
 
-const REPO = process.env.THOTH_REPO || 'NirvanaGuha/thoth';
-const SKILL_NAME = 'thoth';
+const REPO = process.env.LINKEDINPARK_REPO || process.env.THOTH_REPO || 'NirvanaGuha/LinkedInPark';
+const SKILL_NAME = 'linkedinpark';
+// Before v2.0 the skill was called Thoth: skill folder <ai>/skills/thoth,
+// data root ~/.thoth/. Both are migrated on init/update.
+const OLD_SKILL_NAME = 'thoth';
 const VERSION = require('../package.json').version;
 
 // ---------------------------------------------------------------------------
@@ -80,7 +83,7 @@ function resolveTarget(flags) {
 // ---------------------------------------------------------------------------
 function httpGet(url, opts = {}) {
   return new Promise((resolve, reject) => {
-    const req = https.get(url, { headers: { 'User-Agent': 'thoth-cli' }, ...opts }, (res) => {
+    const req = https.get(url, { headers: { 'User-Agent': 'linkedinpark-cli' }, ...opts }, (res) => {
       // Follow redirects (GitHub release tarballs 302 to codeload)
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         res.resume();
@@ -163,12 +166,48 @@ function untarGz(buf, destRoot) {
 // Commands
 // ---------------------------------------------------------------------------
 // Pre-install: rescue legacy persona data from inside the skill folder.
-// v1.1+ stores persona data at ~/.thoth/ (outside the skill folder), but
+// v1.1+ stores persona data at ~/.linkedinpark/ (outside the skill folder), but
 // earlier versions kept it inside the skill at <target>/personas/. A reinstall
 // or update would destroy it — so move it out before touching the target.
+function oldTargetFor(target) {
+  return path.join(path.dirname(target), OLD_SKILL_NAME);
+}
+
+// Thoth → LinkedInPark rename (v2.0): move ~/.thoth/ to ~/.linkedinpark/ and
+// leave a symlink behind so anything still reading ~/.thoth keeps working.
+function migrateThothDataRoot() {
+  const oldRoot = path.join(os.homedir(), '.thoth');
+  const newRoot = path.join(os.homedir(), '.linkedinpark');
+  let st;
+  try { st = fs.lstatSync(oldRoot); } catch { return; }
+  if (!st.isDirectory() || fs.existsSync(newRoot)) return;
+  console.log(yellow(`  found Thoth persona data at ${oldRoot}`));
+  fs.renameSync(oldRoot, newRoot);
+  fs.symlinkSync(newRoot, oldRoot);
+  console.log(green(`  ✓ moved to ${newRoot} (left a symlink at ${oldRoot}).\n`));
+}
+
+// Remove the old Thoth skill folder (code only, once any v1.0 personas inside
+// it have been rescued) so two copies don't both answer LinkedIn requests.
+function removeOldThothInstall(target) {
+  const old = oldTargetFor(target);
+  if (!fs.existsSync(old)) return;
+  const personas = path.join(old, 'personas');
+  const hasUserData = fs.existsSync(personas) &&
+    fs.readdirSync(personas, { withFileTypes: true }).some((e) => e.isDirectory());
+  if (hasUserData) return;
+  rmRecursive(old);
+  console.log(green(`  ✓ removed the old Thoth install at ${old}`));
+}
+
 function rescueLegacyPersonas(target) {
+  rescueLegacyPersonasFrom(oldTargetFor(target));
+  rescueLegacyPersonasFrom(target);
+}
+
+function rescueLegacyPersonasFrom(target) {
   const legacy = path.join(target, 'personas');
-  const newRoot = path.join(os.homedir(), '.thoth');
+  const newRoot = path.join(os.homedir(), '.linkedinpark');
   const newPersonas = path.join(newRoot, 'personas');
 
   if (!fs.existsSync(legacy)) return;
@@ -188,14 +227,15 @@ function rescueLegacyPersonas(target) {
 
 async function cmdInit(flags) {
   const target = resolveTarget(flags);
-  console.log(`${bold('Thoth')} ${dim('v' + VERSION)}`);
+  console.log(`${bold('LinkedInPark')} ${dim('v' + VERSION)}`);
   console.log(`Installing to ${cyan(target)}`);
 
+  migrateThothDataRoot();
   rescueLegacyPersonas(target);
 
   if (fs.existsSync(target) && !flags.force) {
     console.log(yellow(`\n  ${target} already exists.`));
-    console.log(`  Re-run with ${bold('--force')} to overwrite, or use ${bold('thoth update')}.`);
+    console.log(`  Re-run with ${bold('--force')} to overwrite, or use ${bold('linkedinpark update')}.`);
     process.exit(1);
   }
 
@@ -217,12 +257,13 @@ async function cmdInit(flags) {
     untarGz(buf, target);
     console.log(green(`\n  ✓ Installed ${tag}.`));
   }
+  removeOldThothInstall(target);
 
   console.log(`\n${bold('Quick start:')}`);
-  console.log(`  ${cyan('/thoth <your-name>')}    activate / create your persona`);
-  console.log(`  ${cyan('/thoth onboard')}        run the 20-min interview`);
-  console.log(`  ${cyan('/thoth')}                generate your first post`);
-  console.log(`  ${cyan('/thoth help')}           full command list\n`);
+  console.log(`  ${cyan('/linkedinpark <your-name>')}    activate / create your persona`);
+  console.log(`  ${cyan('/linkedinpark onboard')}        run the 20-min interview`);
+  console.log(`  ${cyan('/linkedinpark')}                generate your first post`);
+  console.log(`  ${cyan('/linkedinpark help')}           full command list\n`);
 }
 
 function cmdUninstall(flags) {
@@ -233,19 +274,19 @@ function cmdUninstall(flags) {
   }
   // v1.0.x personas-in-skill safety: warn if there's still user data inside
   // the skill folder (shouldn't happen after a normal upgrade, but possible
-  // if the user installed v1.0.x and never invoked Thoth on v1.1+).
+  // if the user installed v1.0.x and never invoked LinkedInPark on v1.1+).
   const inSkillPersonas = path.join(target, 'personas');
   const hasUserDataInSkill = fs.existsSync(inSkillPersonas) &&
     fs.readdirSync(inSkillPersonas, { withFileTypes: true }).some((e) => e.isDirectory());
   if (hasUserDataInSkill && !flags.force) {
     console.log(yellow(`\n  Legacy persona data detected inside the skill at ${inSkillPersonas}.`));
-    console.log(`  v1.1+ stores persona data at ${cyan('~/.thoth/personas/')} (outside the skill).`);
-    console.log(`  Run ${bold('thoth update')} first to migrate it, then re-run uninstall.`);
+    console.log(`  v1.1+ stores persona data at ${cyan('~/.linkedinpark/personas/')} (outside the skill).`);
+    console.log(`  Run ${bold('linkedinpark update')} first to migrate it, then re-run uninstall.`);
     console.log(`  Or pass ${bold('--force')} to wipe the legacy data anyway.\n`);
     process.exit(1);
   }
   rmRecursive(target);
-  const newRootPersonas = path.join(os.homedir(), '.thoth', 'personas');
+  const newRootPersonas = path.join(os.homedir(), '.linkedinpark', 'personas');
   if (fs.existsSync(newRootPersonas)) {
     console.log(green(`\n  ✓ Removed ${target}.`));
     console.log(dim(`  Your persona data at ${newRootPersonas} was not touched. Delete it manually if you also want that gone.`));
@@ -256,17 +297,17 @@ function cmdUninstall(flags) {
 
 async function cmdUpdate(flags) {
   const target = resolveTarget(flags);
-  if (!fs.existsSync(target)) {
-    console.log(yellow(`No existing install at ${target}. Run ${bold('thoth init')} first.`));
+  if (!fs.existsSync(target) && !fs.existsSync(oldTargetFor(target))) {
+    console.log(yellow(`No existing install at ${target}. Run ${bold('linkedinpark init')} first.`));
     return;
   }
-  // v1.1+ stores persona data outside the skill folder (~/.thoth/), so
+  // v1.1+ stores persona data outside the skill folder (~/.linkedinpark/), so
   // ordinary updates do not need to preserve anything inside the skill.
   // rescueLegacyPersonas (called from cmdInit) handles the one-time migration
   // for users still on v1.0.x at update time.
   rmRecursive(target);
   await cmdInit({ ...flags, force: true });
-  console.log(green('  ✓ Update complete. Your persona data at ~/.thoth/ was untouched.'));
+  console.log(green('  ✓ Update complete. Your persona data at ~/.linkedinpark/ was untouched.'));
 }
 
 async function cmdVersions() {
@@ -290,7 +331,7 @@ async function cmdVersions() {
 }
 
 function cmdList(flags) {
-  // Scan all known install roots for installed thoth folders.
+  // Scan all known install roots for installed linkedinpark folders.
   const roots = [];
   for (const subdir of Object.values(SKILL_DIR_MAP)) {
     roots.push(path.join(os.homedir(), subdir, SKILL_NAME));
@@ -298,27 +339,29 @@ function cmdList(flags) {
   }
   const found = roots.filter((p) => fs.existsSync(path.join(p, 'SKILL.md')));
   if (!found.length) {
-    console.log(dim('No Thoth installs detected.'));
+    console.log(dim('No LinkedInPark installs detected.'));
     return;
   }
-  console.log(bold('Thoth installs:'));
+  console.log(bold('LinkedInPark installs:'));
   for (const p of found) {
     console.log(`  ${cyan(p)}`);
   }
   // Resolve the data root (per the rules in SKILL.md) and list personas there.
-  const localData = path.join(process.cwd(), '.thoth', 'personas');
-  const homeData = path.join(os.homedir(), '.thoth', 'personas');
+  const localData = path.join(process.cwd(), '.linkedinpark', 'personas');
+  const homeData = path.join(os.homedir(), '.linkedinpark', 'personas');
+  const thothData = path.join(os.homedir(), '.thoth', 'personas');
   const legacy = found.map((p) => path.join(p, 'personas')).find((p) =>
     fs.existsSync(p) && fs.readdirSync(p, { withFileTypes: true }).some((e) => e.isDirectory())
   );
   let dataRoot = null;
   if (fs.existsSync(localData)) dataRoot = localData;
   else if (fs.existsSync(homeData)) dataRoot = homeData;
+  else if (fs.existsSync(thothData)) dataRoot = thothData;
   else if (legacy) dataRoot = legacy;
 
   console.log();
   if (!dataRoot) {
-    console.log(`${bold('Personas:')} ${dim('(none yet — run `/thoth <your-name>` in Claude to create one)')}`);
+    console.log(`${bold('Personas:')} ${dim('(none yet — run `/linkedinpark <your-name>` in Claude to create one)')}`);
     return;
   }
   const personas = fs.readdirSync(dataRoot, { withFileTypes: true })
@@ -336,22 +379,22 @@ function cmdList(flags) {
 
 function cmdHelp() {
   console.log(`
-${bold('Thoth')} ${dim('v' + VERSION)}  ${dim('— open-source LinkedIn voice skill for Claude')}
+${bold('LinkedInPark')} ${dim('v' + VERSION)}  ${dim('— open-source LinkedIn voice skill for Claude')}
 
 ${bold('Usage:')}
-  ${cyan('npx thoth-skill <command> [options]')}
+  ${cyan('npx linkedinpark <command> [options]')}
 
 ${bold('Commands:')}
-  ${cyan('init')}                   Install the skill (default: ~/.claude/skills/thoth)
-  ${cyan('update')}                 Pull the latest release (persona data at ~/.thoth/ is untouched)
-  ${cyan('uninstall')}              Remove the skill (persona data at ~/.thoth/ is kept)
+  ${cyan('init')}                   Install the skill (default: ~/.claude/skills/linkedinpark)
+  ${cyan('update')}                 Pull the latest release (persona data at ~/.linkedinpark/ is untouched)
+  ${cyan('uninstall')}              Remove the skill (persona data at ~/.linkedinpark/ is kept)
   ${cyan('versions')}               List released versions
-  ${cyan('list')}                   Show where Thoth is installed and which personas exist
+  ${cyan('list')}                   Show where LinkedInPark is installed and which personas exist
   ${cyan('help')}                   Print this message
 
 ${bold('Options for init / update / uninstall:')}
   ${cyan('--ai <target>')}          claude (default) | cursor | windsurf
-  ${cyan('--local')}                Install to the current project (./<ai-dir>/skills/thoth)
+  ${cyan('--local')}                Install to the current project (./<ai-dir>/skills/linkedinpark)
                           instead of the user home directory
   ${cyan('--offline')}              Use the assets bundled in the npm package
                           (no GitHub fetch). Useful on air-gapped machines.
@@ -359,16 +402,16 @@ ${bold('Options for init / update / uninstall:')}
 
 ${bold('Examples:')}
   ${dim('# simplest install (user-global)')}
-  ${cyan('npx thoth-skill init')}
+  ${cyan('npx linkedinpark init')}
 
   ${dim('# install into the current project only')}
-  ${cyan('npx thoth-skill init --local')}
+  ${cyan('npx linkedinpark init --local')}
 
   ${dim('# install into Cursor')}
-  ${cyan('npx thoth-skill init --ai cursor')}
+  ${cyan('npx linkedinpark init --ai cursor')}
 
   ${dim('# update, keeping your personas')}
-  ${cyan('npx thoth-skill update')}
+  ${cyan('npx linkedinpark update')}
 
 ${bold('Docs:')} https://github.com/${REPO}
 `);

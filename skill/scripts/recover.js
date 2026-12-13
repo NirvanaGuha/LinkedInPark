@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Thoth persona recovery script.
+ * LinkedInPark persona recovery script.
  *
  * Scans Claude Code session JSONL files for persona content that was
  * read or written by past sessions, and restores it to the current data root.
@@ -9,12 +9,12 @@
  * upgrade via `amskills update`, which replaces the skill folder wholesale
  * without preserving personas inside it.
  *
- * Invoked by `/thoth recover` in SKILL.md. Cross-platform; needs only Node.
+ * Invoked by `/linkedinpark recover` in SKILL.md. Cross-platform; needs only Node.
  *
  * Usage:
  *   node recover.js                  # interactive: scan, list, prompt to apply
  *   node recover.js --apply          # scan + write recovered files
- *   node recover.js --target <dir>   # override the data root (default: ~/.thoth)
+ *   node recover.js --target <dir>   # override the data root (default: ~/.linkedinpark)
  *   node recover.js --dry-run        # scan + list, never write
  */
 'use strict';
@@ -43,7 +43,7 @@ const PERSONA_FILES = [
 ];
 
 function parseArgs(argv) {
-  const flags = { apply: false, dryRun: false, target: path.join(os.homedir(), '.thoth') };
+  const flags = { apply: false, dryRun: false, target: path.join(os.homedir(), '.linkedinpark') };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--apply') flags.apply = true;
@@ -203,7 +203,7 @@ async function main() {
     process.exit(0);
   }
 
-  console.log(`Thoth persona recovery`);
+  console.log(`LinkedInPark persona recovery`);
   console.log(`  scan roots: ${SESSION_DIRS.join(', ')}`);
   console.log(`  target:     ${flags.target}/personas/`);
 

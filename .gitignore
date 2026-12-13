@@ -23,9 +23,9 @@ cli/*.tgz
 
 # Local test installs
 test-install/
-.claude/skills/thoth/
-.cursor/skills/thoth/
+.claude/skills/linkedinpark/
+.cursor/skills/linkedinpark/
 
-# User personas (if anyone ever runs Thoth inside this repo as a test)
+# User personas (if anyone ever runs LinkedInPark inside this repo as a test)
 skill/personas/*/
 !skill/personas/README.md

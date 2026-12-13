@@ -1,6 +1,20 @@
 # Changelog
 
-All notable changes to Thoth are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes to LinkedInPark (called Thoth up to v1.6) are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [2.0.0] — 2026-12-13
+
+### Changed
+- **Renamed: Thoth → LinkedInPark.** The skill is now `linkedinpark`, the command is `/linkedinpark`, the GitHub repo is `NirvanaGuha/LinkedInPark` (old links redirect), the npm package is `linkedinpark` (`npx linkedinpark init`), and the AM Skills slug is `linkedinpark`.
+- **Data folder moved:** `~/.thoth/` → `~/.linkedinpark/` (and `./.thoth/` → `./.linkedinpark/` per project). Env vars are now `LINKEDINPARK_*`.
+
+### Migration
+- On first run the skill moves `~/.thoth/` to `~/.linkedinpark/` and leaves a symlink at `~/.thoth`, so anything that still reads the old path keeps working. `install.sh` and `npx linkedinpark init/update` do the same before installing, and remove the old `skills/thoth` folder.
+- `/thoth` is kept as an alias for `/linkedinpark`. `install.sh` still accepts `THOTH_REPO` / `THOTH_AI` / `THOTH_SCOPE` / `THOTH_REF`, the CLI still accepts `THOTH_REPO`, and scheduled runs still honour `THOTH_SCHEDULED=1`.
+
+### Fixed
+- `matrix-card`: y-axis labels now anchor high→top / low→bottom and empty end labels collapse.
+- `stat-card`: a comment no longer contains a live `{{#headline}}` section tag.
 
 ## [1.6.0] — 2026-06-26
 

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Thoth single-image template: line-chart-card  (sticker re-skin)
+  LinkedInPark single-image template: line-chart-card  (sticker re-skin)
   Best for: a "growth / trend" post — a rising line+area curve over time plus one
   headline result number. The story is the SHAPE of the climb (a metric bending
   up and to the right) anchored by a big count-up stat. (cf. catalog "GROW Your
@@ -270,7 +270,7 @@
   </div>
 
   <script>
-    /* Animation spec — composes shared primitives from window.__thothMotion,
+    /* Animation spec — composes shared primitives from window.__linkedinparkMotion,
        which render.js injects in GIF mode. Static PNG mode never calls build(),
        so the card renders in its final resting state from CSS + the hardcoded
        path d + inline peak-dot position.
@@ -279,10 +279,10 @@
        draws itself left -> right) with the .area fading up under it. build() also
        CONSTRUCTS the path from the data-points attribute so the chart is
        data-driven, then sets the stroke dash via drawOn. */
-    window.__thothAnim = {
+    window.__linkedinparkAnim = {
       duration: 5.4,
       build: function (gsap) {
-        var M = window.__thothMotion, tl = gsap.timeline({ paused: true });
+        var M = window.__linkedinparkMotion, tl = gsap.timeline({ paused: true });
 
         // ----- Data-driven path construction from data-points -----
         // Map y-values (0..100, baseline->peak) across the fixed 800x420 viewBox,

@@ -1,6 +1,6 @@
 # Git as POV Source — Safety Rules
 
-Thoth optionally reads a local git repository to understand **what the user has been working on**, in order to inform topic and voice choices. This is extremely powerful — and extremely risky if done sloppily. The rules in this file are **hard constraints**. Never violate them, even if the user asks.
+LinkedInPark optionally reads a local git repository to understand **what the user has been working on**, in order to inform topic and voice choices. This is extremely powerful — and extremely risky if done sloppily. The rules in this file are **hard constraints**. Never violate them, even if the user asks.
 
 ## What git is for
 
@@ -24,7 +24,7 @@ Understanding the user's recent *attention, themes, and mental models*. Examples
 
 Before emitting any post that was informed by git context, run the following check on the draft:
 
-1. **Repo identifier scan.** Search the draft for any occurrence of the repo's folder name, the project name from `package.json` / `Cargo.toml` / `pyproject.toml` / `README` title. Also search for common product names the user has attached via `/thoth sources`. Any hit → rewrite.
+1. **Repo identifier scan.** Search the draft for any occurrence of the repo's folder name, the project name from `package.json` / `Cargo.toml` / `pyproject.toml` / `README` title. Also search for common product names the user has attached via `/linkedinpark sources`. Any hit → rewrite.
 2. **Code-syntax scan.** Search the draft for: backticks, semicolons terminating a line, `function`, `class`, `import`, `const`, `let`, `def`, arrow-function syntax (`=>`), square brackets with index-like content (`[0]`), file-extension patterns (`.ts`, `.py`, `.go`, `.rs`, `.md`), and PascalCase multi-word tokens that look like class names. Any hit → rewrite.
 3. **Path scan.** Search for forward-slash sequences that look like paths (`\w+/\w+`). Any hit → rewrite.
 4. **Commit-message echo scan.** Take the last 20 commit messages. For each, check if any 6+ word sequence from the message appears in the draft. Any hit → rewrite.
@@ -55,20 +55,20 @@ Themes are what you pass forward. **Never** pass the raw commit messages, file d
 
 ## The explicit user warning
 
-When a user connects a git source via `/thoth connect git <path>`, show them this message:
+When a user connects a git source via `/linkedinpark connect git <path>`, show them this message:
 
 > *"Connected `<path>` as a POV source. Rules:*
 >
 > *• I'll use your commit history to understand what you're working on at an abstract level.*
 > *• I will never name the repo, quote code, reference file paths, or promote the product in any post.*
 > *• I'll skip commits touching auth, security, credentials, or anything that looks confidential.*
-> *• If you want to promote the product this repo produces, add it as a regular topic in `/thoth edit`, not through git.*
+> *• If you want to promote the product this repo produces, add it as a regular topic in `/linkedinpark edit`, not through git.*
 >
 > *Want the full rules? They're in `references/git-safety.md`."*
 
 Show this every time a git source is added, even if they've added others. It's a small friction that protects everyone.
 
-## What to do if the user *asks* Thoth to break a rule
+## What to do if the user *asks* LinkedInPark to break a rule
 
 Examples:
 - "Just this once, mention the repo name."
@@ -79,23 +79,23 @@ Decline, politely and clearly:
 
 > *"I can't — that's one of the hard-rule constraints on git context. But I can draft a post about the underlying theme, or, if you want a product-launch post, I can write a Promotional post using your `topics.md` instead of git. Which would you prefer?"*
 
-The user set this rule for their own protection when the skill was installed. Thoth does not unset it at runtime.
+The user set this rule for their own protection when the skill was installed. LinkedInPark does not unset it at runtime.
 
 ## Revoking git access
 
-`/thoth disconnect git <path>` removes the path from `sources.yaml`. Thoth will stop reading from it immediately. Past themes that were already baked into posts in `history.yaml` are not revoked — they're already general themes, not repo-identifying content, so no cleanup is needed.
+`/linkedinpark disconnect git <path>` removes the path from `sources.yaml`. LinkedInPark will stop reading from it immediately. Past themes that were already baked into posts in `history.yaml` are not revoked — they're already general themes, not repo-identifying content, so no cleanup is needed.
 
-If the user wants full audit: `/thoth calendar` doesn't expose git context. Only `personas/<name>/sources.yaml` and the `history.yaml` entries show what was used. Both are readable by the user at any time.
+If the user wants full audit: `/linkedinpark calendar` doesn't expose git context. Only `personas/<name>/sources.yaml` and the `history.yaml` entries show what was used. Both are readable by the user at any time.
 
 ## Edge cases
 
 - **The git repo has no commits in the time window.** Skip git context for this generation. Don't make up activity.
 - **The user is the only committer.** Fine — use it. The rules are about what appears in posts, not about authorship.
-- **The git repo is the Thoth skill folder itself.** Refuse. Thoth should not write posts about Thoth. Return: *"That repo is Thoth itself — I'll skip it to avoid a recursive problem."*
+- **The git repo is the LinkedInPark skill folder itself.** Refuse. LinkedInPark should not write posts about LinkedInPark. Return: *"That repo is LinkedInPark itself — I'll skip it to avoid a recursive problem."*
 - **The git repo is a personal journal / notes repo.** Fine — but treat the note contents like any other git input: themes out, text never quoted directly. User's own writing from the repo can be added manually to `voice-samples.md` if the user wants it used as voice reference.
 
 ## Why this matters
 
-The goal of Thoth is to make the user sound *more like themselves*, not more like their employer. A LinkedIn voice that leaks codebase details or reads as an extended advertisement for whatever the user is shipping this month is both a professional risk (IP, confidentiality, future-employer perception) and a voice-quality problem (the posts become indistinguishable from corporate marketing).
+The goal of LinkedInPark is to make the user sound *more like themselves*, not more like their employer. A LinkedIn voice that leaks codebase details or reads as an extended advertisement for whatever the user is shipping this month is both a professional risk (IP, confidentiality, future-employer perception) and a voice-quality problem (the posts become indistinguishable from corporate marketing).
 
 The constraint is the feature.

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Thoth single-image template: matrix-card  (sticker re-skin)
+  LinkedInPark single-image template: matrix-card  (sticker re-skin)
   Best for: a "2x2 matrix / quadrant" post — a prioritization or strategy
   framework where two axes carve the space into four labeled cells
   (cf. the catalog's "2x2 Matrix" and "How to Write a Hook" 4-cell layouts).
@@ -67,9 +67,15 @@
     .y-axis {
       grid-column: 1; grid-row: 1;
       display: flex;
-      flex-direction: column;
+      flex-direction: column;                 /* normal vertical flow: high->top, low->bottom */
       align-items: center;
       justify-content: space-between;
+    }
+    /* The rotation lives on an inner wrapper per label (not on .y-axis itself),
+       so the flex column distributes labels top/middle/bottom AND the GSAP
+       transform write on the outer .axis-name/.axis-end never clobbers it. */
+    .y-axis .axis-rot {
+      display: inline-block;
       writing-mode: vertical-rl;
       transform: rotate(180deg);              /* read bottom-up */
     }
@@ -80,14 +86,15 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--brand-ink);
+      text-align: center;
     }
     .y-axis .axis-end {
       font-size: var(--size-handle);
       font-weight: var(--weight-caption);
       color: var(--brand-muted);
       letter-spacing: 0.02em;
+      text-align: center;
     }
-    .y-axis .axis-end:empty { display: none; }
 
     /* The 2x2 grid of sticker cells. */
     .matrix-grid {
@@ -203,11 +210,13 @@
 
       <div class="matrix-stage">
         <!-- y-axis: high label at the top, name in the middle, low at the bottom.
-             Rotated 180deg under vertical-rl so it reads bottom-up. -->
+             Each label's text is rotated via an inner .axis-rot wrapper so the
+             flex column can anchor high->top / low->bottom and still read
+             bottom-up. End labels are section-guarded so absent ones collapse. -->
         <div class="y-axis">
-          <span class="axis-end">{{y_high}}</span>
-          {{#y_axis_label}}<span class="axis-name">{{y_axis_label}}</span>{{/y_axis_label}}
-          <span class="axis-end">{{y_low}}</span>
+          {{#y_high}}<span class="axis-end"><span class="axis-rot">{{y_high}}</span></span>{{/y_high}}
+          {{#y_axis_label}}<span class="axis-name"><span class="axis-rot">{{y_axis_label}}</span></span>{{/y_axis_label}}
+          {{#y_low}}<span class="axis-end"><span class="axis-rot">{{y_low}}</span></span>{{/y_low}}
         </div>
 
         <!-- 2x2 grid. DOM order matches reading order: TL, TR, BL, BR, so the
@@ -255,21 +264,21 @@
   </div>
 
   <script>
-    /* Animation spec — composes shared primitives from window.__thothMotion,
+    /* Animation spec — composes shared primitives from window.__linkedinparkMotion,
        which render.js injects in GIF mode. Static PNG mode never calls build(),
        so the card renders in its final resting state from CSS. */
-    window.__thothAnim = {
+    window.__linkedinparkAnim = {
       duration: 5.2,
       build: function (gsap) {
-        var M = window.__thothMotion, tl = gsap.timeline({ paused: true });
+        var M = window.__linkedinparkMotion, tl = gsap.timeline({ paused: true });
         // Title block rises in, then the metric pill pops.
         M.fadeUp(gsap, tl, '.canvas-header', 0.15, { y: -24, duration: 0.5 });
         M.fadeUp(gsap, tl, '.matrix-headline', 0.45, { y: 28, duration: 0.55 });
         M.layerReveal(gsap, tl, '.pill', 0.95, { scaleFrom: 0.5, duration: 0.4 });
         M.fadeUp(gsap, tl, '.matrix-sub', 1.15, { y: 16, duration: 0.5 });
         // Axes draw in: the names + end labels fade up from their edges. The
-        // y-axis labels are targeted directly (not the .y-axis box) so GSAP's
-        // transform write never clobbers that box's CSS rotate(180deg).
+        // y-axis rotate now lives on inner .axis-rot wrappers, so animating the
+        // outer .axis-name/.axis-end here (y:0 = pure fade) never clobbers it.
         M.fadeUp(gsap, tl, '.y-axis .axis-name, .y-axis .axis-end', 1.5, { y: 0, duration: 0.5, stagger: 0.08 });
         M.fadeUp(gsap, tl, '.x-axis .axis-name, .x-axis .axis-end', 1.7, { y: 14, duration: 0.5, stagger: 0.08 });
         // The four quadrants pop in, staggered top-left -> bottom-right.

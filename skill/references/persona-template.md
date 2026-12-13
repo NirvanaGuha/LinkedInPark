@@ -2,7 +2,7 @@
 
 When a new persona folder is created, populate `persona.md` with this template. Placeholder values are in `<angle-brackets>`. The onboarding interview fills them in.
 
-The file mixes markdown prose with fenced YAML blocks for structured data. Thoth reads the whole file and extracts both. Keep the YAML field names exactly as shown — `SKILL.md`'s generate-flow and voice-check both depend on these names.
+The file mixes markdown prose with fenced YAML blocks for structured data. LinkedInPark reads the whole file and extracts both. Keep the YAML field names exactly as shown — `SKILL.md`'s generate-flow and voice-check both depend on these names.
 
 ```markdown
 ---
@@ -132,12 +132,12 @@ output_preferences:
 
 ## Free-form notes
 
-<anything else the user wants Thoth to remember — quirks, constraints, running jokes, specific phrases they love, specific phrases they hate>
+<anything else the user wants LinkedInPark to remember — quirks, constraints, running jokes, specific phrases they love, specific phrases they hate>
 ```
 
 ## Reading this file
 
-When Thoth loads `persona.md`:
+When LinkedInPark loads `persona.md`:
 
 1. Parse the top-level YAML frontmatter for `STATUS`, `username`, `created`, `last_updated`.
 2. For each section, read the fenced YAML block where present and extract the keys exactly as named. Markdown prose sections are read as-is.

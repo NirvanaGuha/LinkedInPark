@@ -11,10 +11,10 @@ Paste the fields below into the repo's **About** settings (top-right of the repo
 ## Website
 
 ```
-https://nirvanaguha.github.io/thoth
+https://nirvanaguha.github.io/linkedinpark
 ```
 
-*(or whatever landing page / docs site you set up — a `thoth.sh` / `usethoth.dev` style domain also reads well)*
+*(or whatever landing page / docs site you set up)*
 
 ---
 
@@ -61,7 +61,7 @@ mit-license
 │  content mix. Works for one person or a whole    │
 │  team. Install with one npx command.             │
 │                                                  │
-│  🔗 nirvanaguha.github.io/thoth                     │
+│  🔗 nirvanaguha.github.io/linkedinpark                     │
 │                                                  │
 │  Topics                                          │
 │  claude  claude-skill  claude-code  ai-skills    │
@@ -85,10 +85,10 @@ mit-license
 
 Drop a 1280×640 PNG into `docs/social-card.png` and set it in repo → Settings → Social preview. Good composition:
 
-- Large "**Thoth**" wordmark left
+- Large "**LinkedInPark**" wordmark left
 - Tagline: "**A LinkedIn voice that's actually yours.**"
 - Right side: a stylized ASCII box showing `archetype: sage / tone: 3-2-3-2 / mix: 30/25/20/15/10`
-- Bottom-right: `github.com/NirvanaGuha/thoth`
+- Bottom-right: `github.com/NirvanaGuha/LinkedInPark`
 - Background: calm gradient (avoid AI-generated purple/pink — that's the opposite of what you'd recommend)
 
 ---
@@ -96,9 +96,9 @@ Drop a 1280×640 PNG into `docs/social-card.png` and set it in repo → Settings
 ## Release notes template (for v1.0.0)
 
 ```
-## v1.0.0 — Thoth
+## v1.0.0 — LinkedInPark
 
-The first open-source release of Thoth, a Claude skill for building
+The first open-source release of LinkedInPark, a Claude skill for building
 a unique, consistent LinkedIn voice.
 
 ### Frameworks
@@ -110,10 +110,10 @@ a unique, consistent LinkedIn voice.
 - 20-minute onboarding interview
 - Multi-user personas (one install, one persona per person)
 - 30/25/20/15/10 content mix with ratio-aware post selection
-- /thoth daily, /thoth schedule, /thoth regenerate, /thoth calendar
+- /linkedinpark daily, /linkedinpark schedule, /linkedinpark regenerate, /linkedinpark calendar
 - Git as optional POV source, with strict redaction rules
 
 ### Install
-- `npx thoth-skill init` or `curl | bash`
+- `npx linkedinpark init` or `curl | bash`
 - Also available via Claude plugin marketplace
 ```

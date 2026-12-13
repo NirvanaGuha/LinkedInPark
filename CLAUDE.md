@@ -1,14 +1,14 @@
-# Thoth — Developer Guide
+# LinkedInPark — Developer Guide
 
-This file is for Claude (or a human dev) working *on* the Thoth skill itself, not for end-users. Read this alongside `CONTRIBUTING.md`.
+This file is for Claude (or a human dev) working *on* the LinkedInPark skill itself, not for end-users. Read this alongside `CONTRIBUTING.md`.
 
 ## Repo anatomy
 
 ```
-thoth/
+linkedinpark/
 ├── skill/                  ← the skill. SOURCE OF TRUTH.
 ├── cli/                    ← npm package; wraps installer logic around skill/
-│   ├── bin/thoth.js        ← zero-dep Node CLI
+│   ├── bin/linkedinpark.js        ← zero-dep Node CLI
 │   └── assets/skill/       ← auto-synced copy for --offline installs
 ├── .claude-plugin/         ← Claude plugin marketplace manifest
 ├── install.sh              ← curl|bash installer (no Node required)
@@ -18,7 +18,7 @@ thoth/
 
 **The golden rule:** all skill content lives in `skill/`. Never edit `cli/assets/skill/` directly — it's re-synced from `skill/` at release time. If you edit both, `skill/` wins.
 
-**Code vs data separation:** the `skill/` directory is immutable skill code. **Persona data does not live here.** At runtime Thoth resolves a data root — `./.thoth/` if present in CWD, else `~/.thoth/` (default), else legacy `~/.claude/skills/thoth/` for pre-v1.1 installs. The `skill/personas/` directory in this repo is intentionally empty except for `README.md` (which documents the resolution rules). The resolution algorithm and one-time migration logic are defined in `skill/SKILL.md` under "Where persona data lives" — do not bypass it by hardcoding paths anywhere else in the skill.
+**Code vs data separation:** the `skill/` directory is immutable skill code. **Persona data does not live here.** At runtime LinkedInPark resolves a data root — `./.linkedinpark/` if present in CWD, else `~/.linkedinpark/` (default), else legacy `~/.claude/skills/linkedinpark/` for pre-v1.1 installs. The `skill/personas/` directory in this repo is intentionally empty except for `README.md` (which documents the resolution rules). The resolution algorithm and one-time migration logic are defined in `skill/SKILL.md` under "Where persona data lives" — do not bypass it by hardcoding paths anywhere else in the skill.
 
 ## Conventions
 
@@ -53,13 +53,13 @@ rg -n '30%|25%|20%|15%|10%' skill/references/content-mix.md | head
 In a Claude session with the updated skill installed:
 
 ```
-/thoth help
-/thoth alice
-/thoth onboard
+/linkedinpark help
+/linkedinpark alice
+/linkedinpark onboard
 → answer a few questions to sanity-check the flow
-/thoth
-/thoth calendar
-/thoth regenerate shorter
+/linkedinpark
+/linkedinpark calendar
+/linkedinpark regenerate shorter
 ```
 
 Watch for:
@@ -67,15 +67,15 @@ Watch for:
 - Active persona switches cleanly.
 - The generated post doesn't start with a cliché.
 - All four voice-check items fire (archetype fit, tone targets, anti-voice scan, length).
-- `/thoth calendar` renders correctly.
+- `/linkedinpark calendar` renders correctly.
 
 ### CLI test
 
 ```sh
 cd cli
 cp -r ../skill assets/skill
-node bin/thoth.js init --local --offline
-ls .claude/skills/thoth
+node bin/linkedinpark.js init --local --offline
+ls .claude/skills/linkedinpark
 rm -rf .claude
 ```
 
@@ -87,12 +87,12 @@ rm -rf .claude
 | Add a command | `skill/SKILL.md` + `skill/references/commands.md` + `README.md` |
 | Change the content mix ratio | `skill/references/content-mix.md` + `skill/SKILL.md` + `skill/references/post-types.md` + `README.md` |
 | Update an archetype description | `skill/references/brand-archetypes.md` |
-| Add a new `--ai` CLI target | `cli/bin/thoth.js` (the `SKILL_DIR_MAP` object) + `install.sh` case statement + `README.md` |
+| Add a new `--ai` CLI target | `cli/bin/linkedinpark.js` (the `SKILL_DIR_MAP` object) + `install.sh` case statement + `README.md` |
 | Harden git safety | `skill/references/git-safety.md` |
 | Change where persona data lives (data root, migration, resolution order) | `skill/SKILL.md` ("Where persona data lives" section) + `skill/personas/README.md` + `README.md` (Privacy + persona-location paragraphs) |
 | Add a writing framework | `skill/references/post-types.md` (the catalog entry under the right post type) + `CHANGELOG.md`. Frameworks must register their `Compatible hooks` against names in `skill/references/hook-patterns.md`. |
 | Add a hook pattern | `skill/references/hook-patterns.md` (full spec + glossary row + compatibility matrix row). If the hook only works with certain frameworks, update those frameworks' `Compatible hooks` lists in `skill/references/post-types.md`. |
-| Add a visual template (image / carousel / PDF) | `skill/templates/<category>/<name>.html.tmpl` + `skill/references/brand-template.md` (if new schema fields) + `skill/scripts/render.js` (if new variant logic) + the `/thoth image` (or future `/thoth visualize`) dispatch in `skill/SKILL.md`. Always use the CSS variables in `_shared/tokens.css` — never hardcode colors or sizes. |
+| Add a visual template (image / carousel / PDF) | `skill/templates/<category>/<name>.html.tmpl` + `skill/references/brand-template.md` (if new schema fields) + `skill/scripts/render.js` (if new variant logic) + the `/linkedinpark image` (or future `/linkedinpark visualize`) dispatch in `skill/SKILL.md`. Always use the CSS variables in `_shared/tokens.css` — never hardcode colors or sizes. |
 
 ## Non-goals (keep in mind)
 

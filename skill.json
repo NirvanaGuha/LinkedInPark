@@ -1,11 +1,11 @@
 {
-  "name": "thoth",
-  "displayName": "Thoth",
-  "version": "1.6.0",
+  "name": "linkedinpark",
+  "displayName": "LinkedInPark",
+  "version": "2.0.0",
   "description": "Open-source LinkedIn voice skill for Claude. Framework-driven persona interview + daily post generation on a 30/25/20/15/10 content mix, each post paired with an auto-generated animated infographic.",
   "license": "MIT",
-  "homepage": "https://github.com/NirvanaGuha/thoth",
-  "repository": "https://github.com/NirvanaGuha/thoth",
+  "homepage": "https://github.com/NirvanaGuha/LinkedInPark",
+  "repository": "https://github.com/NirvanaGuha/LinkedInPark",
   "entry": "skill/SKILL.md",
   "frameworks": [
     "12 Jungian brand archetypes (Pearson/Mark)",

@@ -6,14 +6,14 @@ This file catalogs 12 named hook patterns. Each generator pass picks **one frame
 
 ## How to use this file
 
-When `/thoth` (generate a post) reaches the "pick hook" step:
+When `/linkedinpark` (generate a post) reaches the "pick hook" step:
 
 1. Read the chosen framework's `compatible_hooks:` list.
 2. Cross-reference the active persona's archetype against each candidate's `archetype_fit`.
 3. Pick one hook the persona hasn't used in the last N posts (default N=3, read from `history.yaml`).
 4. After generation, log the hook name to `history.yaml` so rotation works next time.
 
-User override: `/thoth <type> --hook <name>`.
+User override: `/linkedinpark <type> --hook <name>`.
 
 ---
 
