@@ -1,13 +1,13 @@
 # Post Types — Frameworks & Guidance
 
-Each post Thoth generates picks **one type** (from the 30/25/20/15/10 mix in `content-mix.md`), **one framework** (from this file), **one story arc** (from `story-arcs.md`), and **one hook pattern** (from `hook-patterns.md`).
+Each post LinkedInPark generates picks **one type** (from the 30/25/20/15/10 mix in `content-mix.md`), **one framework** (from this file), **one story arc** (from `story-arcs.md`), and **one hook pattern** (from `hook-patterns.md`).
 
 This file is structured per-type. Each type has:
 
 1. **Guidance** — what the type is for, length target, must-have / must-not-have rules.
 2. **Framework catalog** — four named frameworks with full specs. Pick one per post via the rotation algorithm in `content-mix.md`.
 
-Framework selection is rotated across recent posts (default last 4) so the persona doesn't lock into a single shape. User can override with `/thoth <type> --framework <name>`.
+Framework selection is rotated across recent posts (default last 4) so the persona doesn't lock into a single shape. User can override with `/linkedinpark <type> --framework <name>`.
 
 ---
 
@@ -455,7 +455,7 @@ CLOSE:       "Constraints don't make you build worse. They make
 **Skip this framework when:**
 - The constraint is invented ("we had to ship fast" without specifics).
 - The user has no honest "what we cut" to share.
-- The constraint led to bad work — sometimes constraints really do break things, and Thoth shouldn't sugar that.
+- The constraint led to bad work — sometimes constraints really do break things, and LinkedInPark shouldn't sugar that.
 
 ---
 

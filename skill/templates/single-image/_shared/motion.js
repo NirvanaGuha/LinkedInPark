@@ -1,8 +1,8 @@
 /*
- * Thoth motion library — reusable, seek-deterministic reveal primitives.
+ * LinkedInPark motion library — reusable, seek-deterministic reveal primitives.
  *
  * render.js injects this into the page (after gsap) before calling a template's
- * window.__thothAnim.build(gsap). Each primitive takes (gsap, tl, selector, at, opts)
+ * window.__linkedinparkAnim.build(gsap). Each primitive takes (gsap, tl, selector, at, opts)
  * and appends tweens to the timeline `tl` at absolute time `at` (seconds), returning tl.
  *
  * Determinism rules (so frame-by-frame seek capture is exact):
@@ -160,5 +160,5 @@
     }
   };
 
-  window.__thothMotion = M;
+  window.__linkedinparkMotion = M;
 })();

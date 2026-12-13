@@ -1,5 +1,5 @@
 /*
- * Thoth single-image tokens.
+ * LinkedInPark single-image tokens.
  * All numeric and color values live here. Per-persona brand.yaml renders
  * into the :root variables, then templates consume them by name.
  *

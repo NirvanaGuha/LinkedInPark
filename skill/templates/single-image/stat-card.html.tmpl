@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Thoth single-image template: stat-card
+  LinkedInPark single-image template: stat-card
   Best for: a single striking number from a post — research, result, scale.
   Re-skinned to the shared "sticker" component kit (matches steps-card): the
   number leads, mounted as the hero inside one prominent filled+outlined card.
@@ -14,7 +14,7 @@
     type_label     optional   footer genre label (e.g. "Stat")
     attribution    optional   default: {{handle}}
 
-  The optional {{#headline}} lockup mirrors steps-card; when omitted the eyebrow
+  The optional headline-section lockup mirrors steps-card; when omitted the eyebrow
   sits straight above the hero card. The stat rolls 0 -> target via countUp.
 -->
 <html lang="en">
@@ -71,13 +71,13 @@
   </div>
 
   <script>
-    /* Animation spec — composes shared primitives from window.__thothMotion,
+    /* Animation spec — composes shared primitives from window.__linkedinparkMotion,
        which render.js injects in GIF mode. Static PNG mode never calls build(),
        so the card renders in its final resting state from CSS + the {{stat}} value. */
-    window.__thothAnim = {
+    window.__linkedinparkAnim = {
       duration: 5.0,
       build: function (gsap) {
-        var M = window.__thothMotion, tl = gsap.timeline({ paused: true });
+        var M = window.__linkedinparkMotion, tl = gsap.timeline({ paused: true });
         M.fadeUp(gsap, tl, '.canvas-header', 0.15, { y: -24, duration: 0.5 });
         M.fadeUp(gsap, tl, '.stat-lockup', 0.5, { y: 28, duration: 0.55 });
         M.layerReveal(gsap, tl, '.pill', 0.95, { scaleFrom: 0.5, duration: 0.4 });

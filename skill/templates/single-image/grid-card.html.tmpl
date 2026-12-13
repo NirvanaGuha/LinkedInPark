@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Thoth single-image template: grid-card  (sticker re-skin)
+  LinkedInPark single-image template: grid-card  (sticker re-skin)
   Best for: an "N ideas / N things" collection post — a tidy grid of equal-weight
   cards, each a short idea (cf. the catalog's "Proven LinkedIn Post Ideas" and
   "Build 5 Landing Pages" grids). It is steps-card's sticker cards laid out in a
@@ -206,7 +206,7 @@
   </div>
 
   <script>
-    /* Animation spec — composes shared primitives from window.__thothMotion,
+    /* Animation spec — composes shared primitives from window.__linkedinparkMotion,
        which render.js injects in GIF mode. Static PNG mode never calls build(),
        so the card renders in its final resting state from CSS.
 
@@ -215,10 +215,10 @@
        (left -> right, top -> bottom), so a single colorWave with a forward
        stagger pops them in the order a reader scans the grid — one reveal
        primitive per element group, like steps-card / matrix-card. */
-    window.__thothAnim = {
+    window.__linkedinparkAnim = {
       duration: 5.2,
       build: function (gsap) {
-        var M = window.__thothMotion, tl = gsap.timeline({ paused: true });
+        var M = window.__linkedinparkMotion, tl = gsap.timeline({ paused: true });
         M.fadeUp(gsap, tl, '.canvas-header', 0.15, { y: -24, duration: 0.5 });
         M.fadeUp(gsap, tl, '.grid-headline', 0.45, { y: 28, duration: 0.55 });
         M.layerReveal(gsap, tl, '.pill', 0.95, { scaleFrom: 0.5, duration: 0.4 });

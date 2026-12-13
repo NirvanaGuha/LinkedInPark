@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Thoth single-image template: flowchart-card
+  LinkedInPark single-image template: flowchart-card
   Best for: a process / flow post — a vertical sequence of named steps that
             connect top -> bottom with arrows, reading as a flowchart.
             (cf. catalog "Process Chart", the "Expertise -> Viral Content" flow.)
@@ -250,7 +250,7 @@
   </div>
 
   <script>
-    /* Animation spec - composes shared primitives from window.__thothMotion,
+    /* Animation spec - composes shared primitives from window.__linkedinparkMotion,
        which render.js injects in GIF mode. Static PNG mode never calls build(),
        so the card renders in its final resting state from CSS.
 
@@ -262,10 +262,10 @@
        a node; drawOn draws the connector immediately after (the i-th connector
        sits AFTER the i-th node and BEFORE the (i+1)-th). This keeps one primitive
        per element group (no overlapping opacity tweens) while still cascading. */
-    window.__thothAnim = {
+    window.__linkedinparkAnim = {
       duration: 5.3,
       build: function (gsap) {
-        var M = window.__thothMotion, tl = gsap.timeline({ paused: true });
+        var M = window.__linkedinparkMotion, tl = gsap.timeline({ paused: true });
         M.fadeUp(gsap, tl, '.canvas-header', 0.15, { y: -24, duration: 0.5 });
         M.fadeUp(gsap, tl, '.flow-headline', 0.45, { y: 28, duration: 0.55 });
         M.layerReveal(gsap, tl, '.pill', 0.95, { scaleFrom: 0.5, duration: 0.4 });

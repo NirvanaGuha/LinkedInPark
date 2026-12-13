@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Thoth brand auto-derivation.
+ * LinkedInPark brand auto-derivation.
  *
  * Derives a per-persona visual identity (brand.yaml) from the persona's
  * PERSONALITY — its dominant/secondary brand archetype and tone sliders —
@@ -147,7 +147,7 @@ const out = {
 
 const yaml = `# Auto-derived by scripts/derive-brand.js from this persona's personality:
 #   archetype: ${dominant}${secondary ? ' / ' + secondary : ''}  |  tone(casual ${tone.casual}, funny ${tone.funny}, irreverent ${tone.irreverent}, enthusiasm ${tone.enthusiasm})
-# Explicit branding overrides this — edit values below or re-run /thoth brand with colours.
+# Explicit branding overrides this — edit values below or re-run /linkedinpark brand with colours.
 persona:
   handle: "${handle}"
   aspect_ratio: "4:5"

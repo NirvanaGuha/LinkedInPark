@@ -2,7 +2,7 @@
 
 When a new persona folder is created, populate `persona.md` with this template. Placeholder values are in `<angle-brackets>`. The onboarding interview fills them in.
 
-The file mixes markdown prose with fenced YAML blocks for structured data. Thoth reads the whole file and extracts both. Keep the YAML field names exactly as shown — `SKILL.md`'s generate-flow and voice-check both depend on these names.
+The file mixes markdown prose with fenced YAML blocks for structured data. LinkedInPark reads the whole file and extracts both. Keep the YAML field names exactly as shown — `SKILL.md`'s generate-flow and voice-check both depend on these names.
 
 ```markdown
 ---
@@ -36,6 +36,25 @@ archetype:
 
 **Sounds like (user-approved example):**
 > <a 2-sentence example the user reacted positively to during onboarding>
+
+---
+
+## Enneagram
+
+Captures the user's core motivation and core fear — the engine under the archetype. Optional: if onboarding skipped it, omit the block or set `source: skipped`. The `voice_implications` line is what the generate-flow consults; keep it concrete.
+
+```yaml
+enneagram:
+  type: <1-9>
+  type_name: <e.g., "The Achiever">
+  wing: <e.g., 3w4, or omit if unknown>
+  instinct: <sp | so | sx, or omit>
+  secondary_type: <1-9, the close-second type from the report, or omit>
+  core_motivation: <one line — what they're driving toward>
+  core_fear: <one line — what they're steering away from>
+  source: <report | mini-assessment | skipped>
+  voice_implications: <one concrete line on how this shapes the writing>
+```
 
 ---
 
@@ -113,12 +132,12 @@ output_preferences:
 
 ## Free-form notes
 
-<anything else the user wants Thoth to remember — quirks, constraints, running jokes, specific phrases they love, specific phrases they hate>
+<anything else the user wants LinkedInPark to remember — quirks, constraints, running jokes, specific phrases they love, specific phrases they hate>
 ```
 
 ## Reading this file
 
-When Thoth loads `persona.md`:
+When LinkedInPark loads `persona.md`:
 
 1. Parse the top-level YAML frontmatter for `STATUS`, `username`, `created`, `last_updated`.
 2. For each section, read the fenced YAML block where present and extract the keys exactly as named. Markdown prose sections are read as-is.

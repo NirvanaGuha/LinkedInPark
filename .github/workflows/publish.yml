@@ -35,7 +35,7 @@ jobs:
           find cli/assets/skill/personas -mindepth 1 ! -name 'README.md' -delete || true
 
       - name: Verify CLI help
-        run: node cli/bin/thoth.js --help
+        run: node cli/bin/linkedinpark.js --help
 
       - name: Publish to npm
         working-directory: cli

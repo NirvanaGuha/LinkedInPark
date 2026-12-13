@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 /**
- * Thoth single-image renderer.
+ * LinkedInPark single-image renderer.
  *
  * Takes a template name + content JSON + per-persona brand config and renders
  * the HTML via puppeteer-core (uses the user's system Chrome — no Chromium
  * download). Output mode is chosen by the --out extension:
  *   .png  -> single static frame at 2x (existing behavior)
- *   .gif  -> animated GIF: the template's window.__thothAnim GSAP timeline is
+ *   .gif  -> animated GIF: the template's window.__linkedinparkAnim GSAP timeline is
  *            built paused, seeked frame-by-frame, captured, and encoded with
  *            gifski (preferred) or ffmpeg two-pass palette (fallback).
  * Canvas is portrait 4:5 (1080x1350) — LinkedIn's max feed real estate. GIFs
  * are held under LinkedIn's animation envelope (<5MB, <400 frames).
  *
- * Dependencies (puppeteer-core, gsap) install into ~/.thoth/cache/render/ on
+ * Dependencies (puppeteer-core, gsap) install into ~/.linkedinpark/cache/render/ on
  * first run (NOT into the skill folder — that gets wiped on `amskills update`).
  *
  * Usage:
@@ -58,9 +58,9 @@ if (!args.template || !args.content || !args.brand || !args.out) {
 }
 
 // ---------------------------------------------------------------------------
-// Dependency bootstrap — install puppeteer-core into ~/.thoth/cache/render/
+// Dependency bootstrap — install puppeteer-core into ~/.linkedinpark/cache/render/
 // ---------------------------------------------------------------------------
-const CACHE_DIR = path.join(os.homedir(), '.thoth', 'cache', 'render');
+const CACHE_DIR = path.join(os.homedir(), '.linkedinpark', 'cache', 'render');
 const CACHE_NODE_MODULES = path.join(CACHE_DIR, 'node_modules');
 const CACHE_PKG = path.join(CACHE_DIR, 'package.json');
 
@@ -71,11 +71,11 @@ function ensureDeps() {
     (d) => fs.existsSync(path.join(CACHE_NODE_MODULES, d)));
   if (haveAll) return;
 
-  console.error('[thoth render] First-time setup: installing', Object.keys(CACHE_DEPS).join(', '), 'into', CACHE_DIR);
+  console.error('[linkedinpark render] First-time setup: installing', Object.keys(CACHE_DEPS).join(', '), 'into', CACHE_DIR);
   fs.mkdirSync(CACHE_DIR, { recursive: true });
   // Always (re)write package.json so newly-added deps actually install on upgrade.
   fs.writeFileSync(CACHE_PKG, JSON.stringify({
-    name: 'thoth-render-cache',
+    name: 'linkedinpark-render-cache',
     version: '1.0.0',
     private: true,
     dependencies: CACHE_DEPS
@@ -86,7 +86,7 @@ function ensureDeps() {
     stdio: 'inherit'
   });
   if (r.status !== 0) {
-    console.error('[thoth render] npm install failed. Make sure Node and npm are installed.');
+    console.error('[linkedinpark render] npm install failed. Make sure Node and npm are installed.');
     process.exit(4);
   }
 }
@@ -215,7 +215,7 @@ const TEMPLATE_DIR = path.join(SKILL_DIR, 'templates', 'single-image');
 function loadTemplate(name) {
   const p = path.join(TEMPLATE_DIR, `${name}.html.tmpl`);
   if (!fs.existsSync(p)) {
-    console.error(`[thoth render] Template not found: ${p}`);
+    console.error(`[linkedinpark render] Template not found: ${p}`);
     process.exit(2);
   }
   return fs.readFileSync(p, 'utf8');
@@ -267,28 +267,28 @@ function which(bin) {
 function encodeGif(framesDir, framePattern, frameFiles, outPath, fps, width) {
   const gifski = which('gifski');
   if (gifski) {
-    console.error('[thoth render] Encoding with gifski');
+    console.error('[linkedinpark render] Encoding with gifski');
     const r = spawnSync(gifski, ['-o', outPath, '--fps', String(fps),
       '--quality', String(GIF_QUALITY), '--width', String(width), ...frameFiles],
       { stdio: 'inherit' });
     if (r.status === 0) return 'gifski';
-    console.error('[thoth render] gifski failed; falling back to ffmpeg');
+    console.error('[linkedinpark render] gifski failed; falling back to ffmpeg');
   }
   const ffmpeg = which('ffmpeg');
   if (!ffmpeg) {
-    console.error('[thoth render] No GIF encoder found. Install gifski (brew install gifski) or ffmpeg.');
+    console.error('[linkedinpark render] No GIF encoder found. Install gifski (brew install gifski) or ffmpeg.');
     process.exit(4);
   }
-  console.error('[thoth render] Encoding with ffmpeg (palettegen/paletteuse)');
+  console.error('[linkedinpark render] Encoding with ffmpeg (palettegen/paletteuse)');
   const palette = path.join(framesDir, 'palette.png');
   const scale = `scale=${width}:-1:flags=lanczos`;
   const gen = spawnSync(ffmpeg, ['-y', '-framerate', String(fps), '-i', framePattern,
     '-vf', `${scale},palettegen=stats_mode=diff`, palette], { stdio: 'inherit' });
-  if (gen.status !== 0) { console.error('[thoth render] ffmpeg palettegen failed'); process.exit(4); }
+  if (gen.status !== 0) { console.error('[linkedinpark render] ffmpeg palettegen failed'); process.exit(4); }
   const use = spawnSync(ffmpeg, ['-y', '-framerate', String(fps), '-i', framePattern, '-i', palette,
     '-lavfi', `${scale}[x];[x][1:v]paletteuse=dither=sierra2_4a`, '-loop', '0', outPath],
     { stdio: 'inherit' });
-  if (use.status !== 0) { console.error('[thoth render] ffmpeg paletteuse failed'); process.exit(4); }
+  if (use.status !== 0) { console.error('[linkedinpark render] ffmpeg paletteuse failed'); process.exit(4); }
   return 'ffmpeg';
 }
 
@@ -298,8 +298,8 @@ function encodeGif(framesDir, framePattern, frameFiles, outPath, fps, width) {
 (async () => {
   const chromePath = findChrome();
   if (!chromePath) {
-    console.error('[thoth render] No Chrome/Chromium/Brave/Edge found in standard install locations.');
-    console.error('[thoth render] Install Google Chrome (https://www.google.com/chrome/) and re-run.');
+    console.error('[linkedinpark render] No Chrome/Chromium/Brave/Edge found in standard install locations.');
+    console.error('[linkedinpark render] Install Google Chrome (https://www.google.com/chrome/) and re-run.');
     process.exit(3);
   }
 
@@ -344,8 +344,8 @@ function encodeGif(framesDir, framePattern, frameFiles, outPath, fps, width) {
         clip: { x: 0, y: 0, width: CANVAS.w, height: CANVAS.h }, omitBackground: false,
       });
       await browser.close();
-      console.log(`[thoth render] Wrote ${args.out} (static PNG)`);
-      console.log(`[thoth render] Debug HTML: ${debugHtml}`);
+      console.log(`[linkedinpark render] Wrote ${args.out} (static PNG)`);
+      console.log(`[linkedinpark render] Debug HTML: ${debugHtml}`);
       return;
     }
 
@@ -357,17 +357,17 @@ function encodeGif(framesDir, framePattern, frameFiles, outPath, fps, width) {
     await page.setContent(html, { waitUntil: 'networkidle0' });
     await page.evaluate(() => document.fonts && document.fonts.ready);
     await page.addScriptTag({ content: gsapSrc });
-    await page.addScriptTag({ content: loadSharedCss('motion.js') });  // window.__thothMotion
+    await page.addScriptTag({ content: loadSharedCss('motion.js') });  // window.__linkedinparkMotion
 
     const dur = await page.evaluate(() => {
-      if (!window.__thothAnim || typeof window.__thothAnim.build !== 'function') return null;
+      if (!window.__linkedinparkAnim || typeof window.__linkedinparkAnim.build !== 'function') return null;
       window.gsap.ticker.lagSmoothing(0);
-      window.__thothTL = window.__thothAnim.build(window.gsap);
-      window.__thothTL.pause();
-      return window.__thothAnim.duration || window.__thothTL.duration();
+      window.__linkedinparkTL = window.__linkedinparkAnim.build(window.gsap);
+      window.__linkedinparkTL.pause();
+      return window.__linkedinparkAnim.duration || window.__linkedinparkTL.duration();
     });
     if (dur === null) {
-      console.error(`[thoth render] Template "${args.template}" defines no window.__thothAnim.build(); cannot animate.`);
+      console.error(`[linkedinpark render] Template "${args.template}" defines no window.__linkedinparkAnim.build(); cannot animate.`);
       await browser.close();
       process.exit(4);
     }
@@ -377,10 +377,10 @@ function encodeGif(framesDir, framePattern, frameFiles, outPath, fps, width) {
     if (totalFrames > MAX_FRAMES) {
       totalFrames = MAX_FRAMES;
       effFps = Math.max(1, Math.floor(MAX_FRAMES / dur));
-      console.error(`[thoth render] Capped to ${MAX_FRAMES} frames for LinkedIn; fps -> ${effFps}`);
+      console.error(`[linkedinpark render] Capped to ${MAX_FRAMES} frames for LinkedIn; fps -> ${effFps}`);
     }
 
-    const framesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'thoth-frames-'));
+    const framesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'linkedinpark-frames-'));
     const pad = (n) => String(n).padStart(5, '0');
     for (let i = 0; i < totalFrames; i++) {
       const t = (i / (totalFrames - 1)) * dur;
@@ -388,7 +388,7 @@ function encodeGif(framesDir, framePattern, frameFiles, outPath, fps, width) {
         // seek(t, false): do NOT suppress callbacks — onUpdate drives the
         // count-up text. GSAP suppresses events on seek by default, which
         // would freeze callback-driven values while property tweens still render.
-        window.__thothTL.seek(time, false);
+        window.__linkedinparkTL.seek(time, false);
         return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       }, t);
       await page.screenshot({
@@ -408,13 +408,13 @@ function encodeGif(framesDir, framePattern, frameFiles, outPath, fps, width) {
 
     const framesOK = totalFrames < 400;
     const sizeOK = bytes < 5 * 1024 * 1024;
-    console.log(`[thoth render] Wrote ${args.out} (animated GIF, encoder=${encoder})`);
-    console.log(`[thoth render] ${totalFrames} frames @ ${effFps}fps, ${mb} MB`);
-    console.log(`[thoth render] LinkedIn envelope: frames ${framesOK ? 'OK' : 'OVER 400'}, size ${sizeOK ? 'OK' : 'OVER 5MB'}`);
-    console.log(`[thoth render] Debug HTML: ${debugHtml}`);
+    console.log(`[linkedinpark render] Wrote ${args.out} (animated GIF, encoder=${encoder})`);
+    console.log(`[linkedinpark render] ${totalFrames} frames @ ${effFps}fps, ${mb} MB`);
+    console.log(`[linkedinpark render] LinkedIn envelope: frames ${framesOK ? 'OK' : 'OVER 400'}, size ${sizeOK ? 'OK' : 'OVER 5MB'}`);
+    console.log(`[linkedinpark render] Debug HTML: ${debugHtml}`);
     if (!framesOK || !sizeOK) process.exit(5);
   } catch (err) {
-    console.error('[thoth render] Render failed:', err.message);
+    console.error('[linkedinpark render] Render failed:', err.message);
     try { await browser.close(); } catch (e) {}
     process.exit(4);
   }

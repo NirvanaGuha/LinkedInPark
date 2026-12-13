@@ -2,7 +2,7 @@
 
 Based on Nielsen Norman Group's empirically-derived tone-of-voice model (Kate Moran et al., NN/g UX research, 2016). Any written voice can be plotted on four orthogonal axes. These four dimensions capture almost all of the perceived "tone" differences readers report.
 
-Thoth records each user's **target position** on all four dimensions during onboarding, and uses those targets during the voice check.
+LinkedInPark records each user's **target position** on all four dimensions during onboarding, and uses those targets during the voice check.
 
 ---
 
@@ -58,7 +58,7 @@ Each dimension is a continuous 1–5 spectrum, not a binary. Most real voices si
 
 **For LinkedIn:** Irreverence does well algorithmically but carries employer/brand risk. A senior IC can often go harder than a founder whose company customers are reading. Calibrate against the user's actual job situation — ask during onboarding.
 
-**Rule:** Irreverence is always about *ideas, practices, norms* — never about *specific people*. Punching down on a competitor or ex-colleague violates this dimension's spirit and is a Thoth hard-rule violation.
+**Rule:** Irreverence is always about *ideas, practices, norms* — never about *specific people*. Punching down on a competitor or ex-colleague violates this dimension's spirit and is a LinkedInPark hard-rule violation.
 
 ---
 
@@ -76,7 +76,7 @@ Each dimension is a continuous 1–5 spectrum, not a binary. Most real voices si
 
 ---
 
-## How Thoth uses the targets
+## How LinkedInPark uses the targets
 
 During the interview, elicit a 1–5 target for each dimension. Record in `persona.md` as:
 

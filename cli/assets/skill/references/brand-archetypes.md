@@ -2,7 +2,7 @@
 
 Based on Carol S. Pearson and Margaret Mark's synthesis of Jung's archetypes for brand and personal voice work. These are not personality labels — they're **motivational patterns** that shape *why* someone speaks and *what they're reaching for* when they do.
 
-During onboarding, Thoth pins a **dominant** archetype (drives ~70% of posts) and a **secondary** (shades the remaining ~30% — gives the voice dimension). Pinning both is important: a pure single archetype sounds flat.
+During onboarding, LinkedInPark pins a **dominant** archetype (drives ~70% of posts) and a **secondary** (shades the remaining ~30% — gives the voice dimension). Pinning both is important: a pure single archetype sounds flat.
 
 ---
 
